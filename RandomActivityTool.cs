@@ -8,6 +8,7 @@ namespace BoredMCP
     public class RandomActivityTool(IHttpClientFactory httpClientFactory)
     {
         [McpServerTool]
+        [Description("Returns a random activity")]
         public async Task<Activity> GetRandomActivityAsync()
         {
             var client = httpClientFactory.CreateClient("bored");
@@ -16,10 +17,14 @@ namespace BoredMCP
         }
 
         [McpServerTool]
+        [Description("Returns a random activity of a specified type and number of participants, if available")]
         public async Task<List<Activity>> GetActivitiesByFilter(string type, int? participants)
         {
             var client = httpClientFactory.CreateClient("bored");
-            var apiString = $"filter?type={type}";
+
+            var escapedType = Uri.EscapeDataString(type);
+
+            var apiString = $"filter?type={escapedType}";
 
             if (participants.HasValue)
             {
