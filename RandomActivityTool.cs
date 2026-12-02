@@ -18,7 +18,7 @@ namespace BoredMCP
 
         [McpServerTool]
         [Description("Returns a random activity of a specified type and number of participants, if available")]
-        public async Task<List<Activity>> GetActivitiesByFilter(string type, int? participants)
+        public async Task<List<Activity>> GetActivitiesByFilter(string type, int? participants = null)
         {
             var client = httpClientFactory.CreateClient("bored");
 

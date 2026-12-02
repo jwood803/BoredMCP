@@ -15,9 +15,10 @@ namespace BoredMCP
         public float Price { get; set; }
         public string? Accessibility { get; set; }
         public string? Duration { get; set; }
+        [JsonPropertyName("kidFriendly")]
         public bool IsKidFriendly { get; set; }
         public string? Link { get; set; }
-        public int Key { get; set; }
+        public string Key { get; set; }
     }
 
 }
